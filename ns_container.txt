@@ -1,0 +1,11 @@
+total 0
+lrwxrwxrwx 1 root root 0 Dec 16 15:54 cgroup -> cgroup:[4026532586]
+lrwxrwxrwx 1 root root 0 Dec 16 15:54 ipc -> ipc:[4026532584]
+lrwxrwxrwx 1 root root 0 Dec 16 15:51 mnt -> mnt:[4026532582]
+lrwxrwxrwx 1 root root 0 Dec 16 15:51 net -> net:[4026532587]
+lrwxrwxrwx 1 root root 0 Dec 16 15:54 pid -> pid:[4026532585]
+lrwxrwxrwx 1 root root 0 Dec 16 15:54 pid_for_children -> pid:[4026532585]
+lrwxrwxrwx 1 root root 0 Dec 16 15:54 time -> time:[4026531834]
+lrwxrwxrwx 1 root root 0 Dec 16 15:54 time_for_children -> time:[4026531834]
+lrwxrwxrwx 1 root root 0 Dec 16 15:54 user -> user:[4026531837]
+lrwxrwxrwx 1 root root 0 Dec 16 15:54 uts -> uts:[4026532583]

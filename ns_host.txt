@@ -1,0 +1,11 @@
+total 0
+lrwxrwxrwx 1 user1 docker 0 Dec 16 15:59 cgroup -> cgroup:[4026531835]
+lrwxrwxrwx 1 user1 docker 0 Dec 16 15:59 ipc -> ipc:[4026531839]
+lrwxrwxrwx 1 user1 docker 0 Dec 16 15:59 mnt -> mnt:[4026531841]
+lrwxrwxrwx 1 user1 docker 0 Dec 16 15:59 net -> net:[4026531840]
+lrwxrwxrwx 1 user1 docker 0 Dec 16 15:59 pid -> pid:[4026531836]
+lrwxrwxrwx 1 user1 docker 0 Dec 16 15:59 pid_for_children -> pid:[4026531836]
+lrwxrwxrwx 1 user1 docker 0 Dec 16 15:59 time -> time:[4026531834]
+lrwxrwxrwx 1 user1 docker 0 Dec 16 15:59 time_for_children -> time:[4026531834]
+lrwxrwxrwx 1 user1 docker 0 Dec 16 15:59 user -> user:[4026531837]
+lrwxrwxrwx 1 user1 docker 0 Dec 16 15:59 uts -> uts:[4026531838]
