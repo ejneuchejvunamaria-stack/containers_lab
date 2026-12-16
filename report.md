@@ -115,3 +115,36 @@
 
 3. Какие данные базы данных в контейнере нужно хранить в томе?
    Файлы данных БД, журналы транзакций, конфигурацию, дампы/бэкапы и любые изменяемые данные, которые должны сохраняться между пересозданиями контейнера.
+
+## Самостоятельное задание: контейнер-исследователь
+
+Образ explorer собран из alpine. Скрипт explore.sh выводит hostname, PID оболочки, список процессов, memory.max, cpu.max и размер корневой ФС.
+
+### Запуск 1: docker run --rm explorer
+hostname: 0fee6cc81a5e
+PID оболочки: 1
+Процессы: PID 1 /bin/sh /explore.sh, PID 7 ps
+memory.max: max
+cpu.max: max 100000
+ФС: overlay 10.7G, Used 9.6G, Available 579.4M, Use% 94%
+
+### Запуск 2: docker run --rm --memory=128m --cpus=1 explorer
+hostname: 0f43534086df
+PID оболочки: 1
+memory.max: 134217728 (128 МиБ)
+cpu.max: 100000 100000 (1 ядро)
+ФС: overlay 10.7G, Used 9.6G, Available 579.4M, Use% 94%
+
+### Запуск 3: docker run --rm --memory=256m --cpus=0.25 --hostname my-box explorer
+hostname: my-box
+PID оболочки: 1
+memory.max: 268435456 (256 МиБ)
+cpu.max: 25000 100000 (0.25 ядра)
+ФС: overlay 10.7G, Used 9.6G, Available 579.4M, Use% 94%
+
+### Сравнение
+- hostname по умолчанию равен началу ID контейнера; с --hostname my-box меняется на заданное имя (изоляция uts-namespace).
+- memory.max без ограничений = max; с --memory=128m = 134217728 байт; с --memory=256m = 268435456 байт.
+- cpu.max без ограничений = max 100000; с --cpus=1 = 100000 100000 (1 ядро); с --cpus=0.25 = 25000 100000 (четверть ядра).
+- PID оболочки всегда 1, процессы видны только свои — pid-namespace изолирован.
+- Размер корневой ФС одинаков во всех запусках, т.к. это overlay поверх общего хранилища хоста.
